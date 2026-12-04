@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Types</title>
+    <script>
+        // This is a comment in JavaScript - comments aren't run as code and are just for information
+        console.log("Hello"); // This will log "Hello" to the console - can be accessed using F12 and the console tab
+
+        a = 12;
+        console.log(a); // This will log the value of a to the console
+        var b = "hello"; // var is the old way of creating a variable in JavaScript
+        console.log(b); // This will log the value of b to the console
+        let c = true; // let is the modern way of creating a variable in JavaScript
+        console.log(c); // This will log the value of c to the console
+        const d = 3.14; // const is used to create a constant variable in JavaScript
+        console.log(d); // This will log the value of d to the console
+
+        // d = d + 12; // This will throw an error because d is a constant variable
+
+        console.log("Type of a:", typeof a);
+        console.log("Type of b:", typeof b);
+        console.log("Type of c:", typeof c);
+        console.log("Type of d:", typeof d);
+        a = "hello";
+        console.log("Type of a after reassignment:", typeof a);
+
+
+        let str = "hello, my name is jordan";
+
+        str.toLowerCase(); // converts the string to lowercase
+        // 'hello, my name is jordan'
+        str.toUpperCase() // converts the string to uppercase
+        // 'HELLO, MY NAME IS JORDAN'
+        str.indexOf('a') // finds the index of the first occurrence of 'a'
+        // 11
+        str.substring(1) // extracts the substring starting from index 1
+        // 'ello, my name is jordan'
+        str.substring(10, 20) // extracts the substring from index 10 to 20
+        // 'name is jo'
+
+
+        console.log(str);
+
+        let num = 1.23456789;
+        console.log(num.toFixed(2)) // formats the number to 2 decimal places
+
+        // '1.23'
+
+
+
+        let str2 = "Hello";
+        let str3 = 'World';
+        let str4 = str2 + " " + str3; // concatenates str2 and str3 with a space in between
+        console.log(str4); // logs the concatenated string to the console
+
+        let name = "Jordan"; // declares a variable 'name' and assigns it the value "Jordan"
+        let age = 32; // declares a variable 'age' and assigns it the value 32
+
+        console.log(`Hello, my name is ${name} and I am ${age} years old`);
+
+    </script>
+</head>
+
+<body>
+
+</body>
+
+</html>

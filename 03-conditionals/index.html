@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conditionals</title>
+
+    <script>
+        // flow of control - allows you to control how often and under what conditions certain code is executed
+
+        let speed = 20; // example variable for speed
+        if (speed > 70) {
+            // runs if condition is true
+            console.log("You are going too fast!");
+        } else if (speed < 25) {
+            console.log("You are going too slow!");
+            // runs if speed is less than 25
+        } else {
+            // runs if condition is false
+            console.log("You are driving at a safe speed.");
+        }
+
+        const dayOfWeek = 1;
+
+        switch (dayOfWeek) {
+            case 0:
+                console.log("It's Sunday!");
+                break; // breaks stop the switch from falling through into the following cases
+            case 1:
+                console.log("It's Monday!");
+                break;
+            case 2:
+                console.log("It's Tuesday!");
+                break;
+            case 3:
+                console.log("It's Wednesday!");
+                break;
+            case 4:
+                console.log("It's Thursday!");
+                break;
+            case 5:
+                console.log("It's Friday!");
+                break;
+            case 6:
+                console.log("It's Saturday!");
+                break;
+            default:
+                console.log("It's another day of the week.");
+        }
+        // Removed the if-else chain as it is replaced by the switch statement above.
+
+        let speed2 = 80;
+        let status = speed2 > 70 ? "You are going too fast!" : "You are driving at a safe speed."
+
+        console.log(status);
+
+        // Loops
+
+        // for loop - executes a block of code a specified number of times
+        // for (initialization; condition; increment) {}
+        for (let i = 0; i < 10; i++) {
+            console.log(i);
+        }
+
+        for (let i = 0; i < 11; i += 2) {
+            console.log(i);
+
+        }
+
+
+        for (let i = 10; i >= 0; i--) {
+            console.log(i);
+        }
+
+        const str = "Hello, world!";
+        for (let i = 0; i < str.length; i++) {
+            console.log(str.charAt(i));
+        }
+
+        // while loop - executes a block of code as long as the condition is true
+        let num;
+
+        // while (num === undefined) {
+        //     let userInput = Number(prompt("Enter a number from 1 - 10:"));
+
+        //     if (userInput >= 1 && userInput <= 10) {
+        //         num = userInput;
+        //     } else {
+        //         console.log("Invalid input. Please enter a number from 1 - 10.");
+        //     }
+        // }
+
+        // do-while loop - executes a block of code at least once and then repeats as long as the condition is true
+        do {
+            // variables can only be accessed within the block they are defined in, so userInput is only available inside this do-while loop.
+            let userInput = Number(prompt("Enter a number from 1 - 10:"));
+
+            if (userInput >= 1 && userInput <= 10) {
+                num = userInput;
+            } else {
+                console.log("Invalid input. Please enter a number from 1 - 10.");
+            }
+        } while (num === undefined);
+
+        // console.log(userInput); // This will cause an error because userInput is not defined outside the do-while loop.
+        console.log("NUM:", num);
+
+    </script>
+</head>
+
+<body>
+    <h1>
+        Conditionals
+    </h1>
+</body>
+
+</html>

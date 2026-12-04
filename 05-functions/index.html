@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Functions</title>
+    <script>
+        // calling functions
+
+        console.log("Calling functions");
+
+        console.log("Hello,", "World!");
+
+        // declaring functions
+
+        // function is a keyword used to declare functions
+        // greet is the name of the function
+        // the parentheses () are used to define parameters, if any
+        // the curly braces {} enclose the body of the function
+        // the function can be called by using its name followed by parentheses,
+        //  e.g., greet();
+        function greet() {
+            console.log("Hello, World!");
+        }
+        // calling the greet function
+        greet();
+        // functions can also take parameters
+        function greetPerson(name) {
+            console.log("Hello,", name + "!");
+        }
+        greetPerson("Alice");
+        greetPerson("Bob");
+        greetPerson("Dave");
+        greetPerson("Rob");
+        greetPerson("Bill");
+
+        // functions can also return values
+        function add(a, b) {
+            return a + b;
+        }
+
+        const returned = add(10, 5);
+        console.log("Returned:", returned);
+        let result = add(7, 3) - add(2, 1);
+        console.log("Result:", result);
+
+        // function expression
+        // anonymous function assigned to a variable
+        let subtract = function (a, b) {
+            return a - b;
+        };
+        console.log("Subtraction:", subtract(10, 5));
+
+        // arrow function
+        let multiply = (a, b) => {
+            return a * b;
+        };
+        console.log("Multiplication:", multiply(4, 5));
+
+        let divide = (a, b) => a / b;
+        // function divide(a, b) {
+        //     return a / b;
+        // }
+        // when an arrow function has a single expression, it implicitly returns
+        //  the result of that expression
+        console.log("Division:", divide(10, 2));
+
+        // each function has its own 'scope' - is its own 'block'
+
+        {
+            var y = 10;
+            console.log("Inside block:", y);
+        }
+        console.log(y); // This would not cause an error because y is declared with var and is function-scoped
+        // DONT USE VARS
+
+        {
+            let x = 10;
+            console.log("Inside block:", x);
+        }
+        console.log(x); // This would cause an error because x is not defined outside the block
+    </script>
+</head>
+
+<body>
+    <h1>Functions</h1>
+</body>
+
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=
+    , initial-scale=1.0">
+    <title>Arrays</title>
+    <script>
+        const names = new Array("Jordan", "Cameron", "Shafeeq");
+        // This is an array 'literal' - a literal is any value you write directly in your code
+        const nums = [1, 2, 3, 4, 5];
+
+        let str = "abc";// string literal
+        let num = 123; // number literal
+
+        // const prevents reassignment of the variable itself, but the contents of the array can still be modifie
+        const nums2 = [6, 7, , 9, 10];
+
+        console.log(nums2[0]);
+        console.log(nums2[1]);
+        console.log(nums2[2]);
+        console.log(nums2[3]);
+        console.log(nums2[4]);
+        nums2[2] = 8
+        console.log(nums2[2]);
+        // This will throw an error because nums2 is a const
+        // const arrays can still be changed internally, but you cannot reassign the variable itself
+        // an array that cannot be changed at all would be 'immutable'
+        // nums2 = [];
+
+        let evens = [2, 4, 6];
+
+        evens.push(8); // adds 8 to the end of the array
+        console.log(evens);
+        evens[4] = 10;
+        console.log(evens);
+
+        // evens[45] = 92;
+        // console.log(evens[45]);
+        // console.log(evens);
+
+        console.log("Evens length:", evens.length);
+
+        evens[evens.length] = 12;
+        console.log(evens);
+
+        evens.pop(); // removes the last element from the array
+        console.log(evens);
+
+
+
+        evens.shift(); // removes the first element from the array
+        console.log(evens);
+
+        evens.unshift(2); // adds 2 to the beginning of the array
+        console.log(evens);
+
+        for (let i = 0; i < evens.length; i++) {
+            const num = evens[i];
+            console.log(num);
+        }
+        // for...of loop iterates over the values of the array
+        // just a shortcut for the loop on line 59
+        for (const num of evens) {
+            console.log(num);
+        }
+
+        console.log(nums.find(num => num > 3)); // logs the first number greater than 3
+    </script>
+</head>
+
+<body>
+    <h1>Arrays</h1>
+</body>
+
+</html>

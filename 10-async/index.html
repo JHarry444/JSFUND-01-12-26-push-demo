@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Async</title>
+</head>
+
+<body>
+    <div id="app">
+        <section>
+            <h2>Fetch</h2>
+            <pre id="output">
+
+        </pre>
+        </section>
+        <section>
+            <h2>Form</h2>
+            <form id="trainerForm">
+                <label for="trainerName">Name</label>
+                <input type="text" name="name" id="trainerName" required minlength="3" maxlength="10">
+                <br>
+                <label for="trainerAge">Age</label>
+                <input type="number" name="age" id="trainerAge" required min="18" max="100">
+                <br>
+                <label for="trainerSpecialism">Specialism</label>
+                <select name="specialism" id="trainerSpecialism" required>
+                    <option value="" selected>--Please select a specialism--</option>
+                    <option value="java">JAVA</option>
+                    <option value="web">WEB</option>
+                    <option value="devops">DevOps</option>
+                </select>
+                <br>
+                <button>SUBMIT</button>
+            </form>
+        </section>
+    </div>
+    <script>
+
+        document.getElementById("trainerForm").addEventListener("submit", function (event) {
+            // disable the default form submission behavior
+            // if you forget this, the form will submit and reload the page (cancelling any running JS)
+            event.preventDefault();
+            debugger;
+            const data = {
+                name: this.name.value,
+                age: this.age.value,
+                specialism: this.specialism.value
+            }
+
+            console.log("DATA:", data);
+
+            // catch in fetch only triggers for network errors, not for HTTP errors like 404 or 500
+            fetch("http://localhost:3000/trainers", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(data)
+            }).then(response => {
+                if (response.status === 201) {
+                    return response.json();
+                } else throw new Error("HTTP error " + response.status);
+            })
+                .then(data => {
+                    debugger;
+                    console.log("Response data:", data);
+                })
+                .catch(error => {
+                    console.error("Error posting trainer:", error);
+                });
+
+        });
+
+        // when the page loads, fetch the trainers
+        function fetchTrainers() {
+            const response = new Promise((resolve, reject) => {
+                // create a new XMLHttpRequest object
+                const req = new XMLHttpRequest();
+                // configure the request (method, URL)
+                req.open("GET", "http://localhost:3000/trainers");
+                // create the response handler
+                req.onreadystatechange = function () {
+                    // check if the request is complete and successful
+                    if (this.readyState === 4 && this.status === 200) {
+                        console.log("Request successful");
+                        // resolve the promise with the parsed JSON response
+                        // resolve -> function called when the promise is fulfilled successfully
+                        resolve(JSON.parse(this.responseText));
+                        // if the request is complete and NOT successful, handle the error
+                    } else if (this.readyState === 4 && this.status !== 200) {
+                        console.error("Request failed with status", this.status);
+                        // reject -> function called when the promise is rejected due to an error
+                        reject({ status: this.status, message: this.statusText });
+                    }
+                }
+                // send the request
+                req.send();
+                console.log("Request sent");
+            });
+
+            response.then(data => {
+                // .then is called when the promise is fulfilled successfully
+                const output = document.getElementById("output");
+                output.textContent = JSON.stringify(data, null, 2);
+            }).catch(error => {
+                // .catch is called when the promise is rejected due to an error
+                console.error("Error fetching trainers:", error);
+            })
+        }
+
+        fetchTrainers();
+    </script>
+</body>
+
+</html>

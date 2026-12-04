@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operators</title>
+    <script>
+        // This is where we will write JavaScript code for operators
+
+
+        // assignment
+        let x = 5; // assignment operator - assigning the value 5 to x
+        x = 6; // reassigning the value of x to 6
+        const y = 12;
+        // y = 13; // This will throw an error because y is a constant variable
+
+
+        x = x + 1; // incrementing x by 1
+        x += 1; // shorthand for incrementing x by 1
+        x++; // another shorthand for incrementing x by 1
+        x--; // decrementing x by 1
+        x -= 1; // shorthand for decrementing x by 1
+        x = x - 1;
+
+        x *= 4; // shorthand for multiplying x by 4
+        x /= 2; // shorthand for dividing x by 2
+        x %= 3; // shorthand for modulus operation on x by 3
+        // arithmetic
+        let a = 4;
+        let b = 3;
+        let sum = a + b; // addition
+        console.log("SUM:", sum); // logging the sum to the console
+
+        let sub = a - b; // subtraction
+        console.log("SUBTRACTION:", sub); // logging the subtraction to the console
+        let multi = a * b; // multiplication
+        console.log("MULTIPLICATION:", multi); // logging the multiplication to the console
+        let div = a / b; // division
+        console.log("DIVISION:", div); // logging the division to the console
+        let mod = a % b; // modulus
+        console.log("MODULUS:", mod); // logging the modulus to the console
+        let pow = a ** b; // power
+        console.log("POWER:", pow); // logging the power to the console
+        // code will typicall try to follow BODMAS 
+        // relational
+
+        console.log("GREATER THAN:", a > b); // greater than
+        console.log("LESS THAN:", a < b); // less than
+        console.log("GREATER THAN OR EQUAL TO:", a >= b); // greater than or equal to
+        console.log("LESS THAN OR EQUAL TO:", a <= b); // less than or equal to
+        console.log("EQUAL TO:", a == b); // equal to
+        console.log("NOT EQUAL TO:", a != b); // not equal to
+
+        console.log("2 + 2 == '4':", 2 + 2 == '4'); // == checks value
+        console.log("2 + 2 === '4':", 2 + 2 === '4'); // === checks value and type  
+
+        // LOGICAL
+
+        console.log("true && false:", true && false); // logical AND
+        console.log("true || false:", true || false); // logical OR
+        console.log("a > b AND a is divisible by 2", a > b && a % 2 === 0);
+        console.log("a > b AND a is divisible by 3", a > b && a % 3 === 0);
+        console.log("a > b OR a is divisible by 2", a > b || a % 2 === 0);
+        console.log("a > b OR a is divisible by 3", a > b || a % 3 === 0);
+        console.log("!true:", !true); // logical NOT
+
+        // type conversion
+        let str = '123';
+
+        let num = Number(str); // converting string to number using Number constructor
+        console.log("CONVERTED NUMBER:", num); // logging the converted number to the console
+
+        // any value that fails to convert to a number will be read as NaN (Not-a-Number)
+        let num2 = 123;
+        let str2 = String(num2); // converting number to string using String constructor
+        console.log("CONVERTED STRING:", str2); // logging the converted string to the consoleq
+
+
+    </script>
+</head>
+
+<body>
+    <h1>
+        Operators
+    </h1>
+</body>
+
+</html>

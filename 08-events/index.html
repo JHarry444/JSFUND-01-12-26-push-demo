@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events</title>
+
+    <script>
+        function onClick() {
+            alert('Button clicked!');
+        }
+    </script>
+</head>
+
+<body>
+
+    <h1>Events</h1>
+
+    <section>
+        <h2>Classic</h2>
+        <section>
+            <h3>onClick</h3>
+
+            <button onclick="alert('Button clicked!')">Click Me</button>
+            <button onclick="onClick()">Click Me Too</button>
+        </section>
+        <section>
+            <h3>onInput/Change</h3>
+
+            <label for="modern-input">On Input:</label>
+            <input id="modern-input" type="text" oninput="handleInput()">
+            <br>
+            <label for="modern-input2">On Change:</label>
+            <input id="modern-input2" type="text" onchange="handleInput()">
+        </section>
+
+    </section>
+    <section>
+        <h2>Modern</h2>
+        <section>
+            <h3>onClick</h3>
+            <button id="modern-button">Click Me Modern</button>
+
+        </section>
+
+
+        <section>
+            <h3>onMouseOver/Out</h3>
+
+            <button id="modern-mouseover-button">Hover Over Me</button>
+        </section>
+
+
+        <section>
+            <h3>Converter</h3>
+            <label for="milesInput">Miles:</label>
+            <br>
+            <input id="milesInput" type="number">
+            <br>
+            <label for="kmInput">Kilometers:</label>
+            <br>
+            <input id="kmInput" type="number">
+        </section>
+
+    </section>
+
+    <script>
+        let modernButton = document.getElementById('modern-button');
+        function modernClick() {
+            alert('Modern button clicked!');
+        }
+        modernButton.addEventListener('click', modernClick);
+        // modernButton.removeEventListener('click', modernClick);
+
+        function handleInput() {
+            console.log('Input changed!');
+        }
+
+        window.addEventListener('load', function () {
+            console.log('Window loaded!');
+        });
+
+        document.getElementById('modern-mouseover-button').addEventListener('mouseover', function () {
+            const btn = document.getElementById('modern-mouseover-button');
+            btn.style.backgroundColor = 'green';
+            btn.style.color = 'black';
+        });
+        document.getElementById('modern-mouseover-button').addEventListener('mouseout', function (event) {
+            console.log("EVENT:", event);
+
+            const btn = event.target;
+            btn.style.backgroundColor = 'red';
+            btn.style.color = 'black';
+        });
+    </script>
+    <script>
+        document.getElementById('milesInput').addEventListener('input', function () {
+            console.log('Miles input changed:', this.value);
+            // this -> refers to the miles input element
+            // this is a shorthand for the element that triggered the event
+            debugger;
+            const miles = parseFloat(this.value);
+            const km = miles * 1.60934;
+            document.getElementById('kmInput').value = km;
+        });
+
+        document.getElementById('kmInput').addEventListener('input', function (event) {
+            console.log('Kilometers input changed:', event.target.value);
+            // this -> refers to the kilometers input element
+            // event.target is another way to refer to the element that triggered the event
+            debugger;
+            const km = parseFloat(this.value);
+            const miles = km / 1.60934;
+            document.getElementById('milesInput').value = miles;
+        });
+    </script>
+</body>
+
+</html>

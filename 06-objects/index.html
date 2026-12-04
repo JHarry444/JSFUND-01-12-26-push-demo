@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Objects</title>
+    <script>
+        // const name = "JH";
+        // const age = 32;
+        // const job = "Trainer";
+
+        const me = {
+            name: "JH",
+            age: 32,
+            job: "Trainer"
+        }
+
+        console.log(me.name)
+
+        console.log(me.age)
+
+        console.log(me.job)
+        me.age = 33
+
+        console.log(me)
+        me.age++
+        33
+        console.log(me)
+        me.favouriteColour = "Black"
+        console.log(me)
+        me.ag = 35
+
+        console.log(me)
+        delete me.ag
+
+        console.log(me)
+
+        const meString = JSON.stringify(me, null, 2);
+
+        console.log(meString);
+        console.log(JSON.parse(meString));
+
+        console.log(typeof me);
+        console.log(typeof []);
+
+
+        console.log(Object.keys(me));
+
+        console.log("NAME:", me["name"]);
+
+
+        for (const key in me) {
+            console.log(key, me[key]);
+        }
+
+
+        // destructuring - desctructuring allows us to access certain properties easier
+
+
+
+        // template literal allows us to embed expressions inside a string using `${}`
+        // example of string interpolation using template literals
+        let greeting = "Hello, my name is " + me.name + ", I am " + me.age + " years old and I work as a " + me.job + ".";
+        let greeting2 = `Hello, my name is ${me.name}, I am ${me.age} years old and I work as a ${me.job}.`;
+        console.log(greeting);
+        console.log(greeting2);
+
+        function add(a = 1, b = 1) {
+            return a + b;
+        }
+
+        // ... rest contains any additional properties that are not explicitly destructured
+        function greet({ name, age = 0, job, ...rest }) {
+            console.log(`Hello, my name is ${name}, I am ${age} years old and I work as a ${job}.`);
+            console.log("Rest of the properties:", rest);
+        }
+
+        greet(me);
+
+        const nums = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+
+        const [a, b, c] = nums
+
+        console.log(a)
+
+        console.log(b)
+
+        console.log(c)
+
+        const [first, ...rest] = nums
+        console.log(first)
+
+        console.log(rest)
+
+
+        console.log(nums);
+        console.log(...nums);
+        // clone the array using the spread operator
+        const nums2 = [...nums];
+        console.log(nums2);
+
+        // merge two arrays using the spread operator
+        const merged = [...nums, ...nums2];
+        console.log(merged);
+    </script>
+</head>
+
+<body>
+    <h1>Objects</h1>
+</body>
+
+</html>

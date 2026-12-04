@@ -1,0 +1,40 @@
+{
+  "trainers": [
+    {
+      "id": 1,
+      "name": "JH",
+      "age": 32,
+      "specialism": "Java"
+    },
+    {
+      "id": 2,
+      "name": "cameron",
+      "age": 33,
+      "specialism": "web"
+    },
+    {
+      "id": 3,
+      "name": "shafeeq",
+      "age": 45,
+      "specialism": "java"
+    },
+    {
+      "id": 4,
+      "name": "adam",
+      "age": 26,
+      "specialism": "devops"
+    },
+    {
+      "name": "chris",
+      "age": "33",
+      "specialism": "java",
+      "id": 5
+    },
+    {
+      "name": "chris",
+      "age": "33",
+      "specialism": "java",
+      "id": 6
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- HEAD - metadata - information ABOUT the page -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM</title>
+
+    <style>
+        .heading {
+            text-decoration: underline;
+            color: pink;
+        }
+    </style>
+
+</head>
+
+<body>
+    <!-- BODY - content - what is displayed on the page -->
+    <h1 id="main-heading">DOM Manipulation</h1>
+
+    <div>
+
+    </div>
+
+    <script>
+        // let heading = document.getElementById("main-heading");
+        let heading = document.querySelector("#main-heading");
+        console.log("HEADING:", heading);
+
+        heading.style.color = "red";
+        // will override the class color style
+        heading.textContent = "New Header";
+
+        heading.className = "heading";
+
+        // document.body.removeChild(heading);
+
+        const newHeading = document.createElement("h2");
+        newHeading.textContent = "New Subheading";
+        newHeading.style.color = "green";
+        newHeading.classList.add("heading");
+        document.body.appendChild(newHeading);
+
+        // let output = document.getElementsByTagName("div")[0]
+
+        let output = document.querySelector("div");
+        console.log("OUTPUT:", output);
+
+        const newParagraph = document.createElement("p");
+        console.log("NEW PARAGRAPH:", newParagraph);
+        newParagraph.textContent = "My first JS created element";
+        newParagraph.style.color = "blue";
+        output.appendChild(newParagraph);
+    </script>
+</body>
+
+</html>
